@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: fleettrack-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: fleettrack
+      MYSQL_USER: fleettrack
+      MYSQL_PASSWORD: fleettrack
+    ports:
+      - "3307:3306"
+    volumes:
+      - fleettrack_mysql_data:/var/lib/mysql
+
+volumes:
+  fleettrack_mysql_data:
