@@ -26,11 +26,17 @@ public class Organization {
     @Column(name = "organization_type", nullable = false)
     private OrganizationType organizationType;
 
-    @Column(name = "tax_id", length = 20)
+    @Column(name = "tax_id", nullable = false, unique = true, length = 20)
     private String taxId;
 
-    @Column(name = "contact_email", length = 150)
+    @Column(name = "contact_email", nullable = false, length = 150)
     private String contactEmail;
+
+    @Column(length = 30)
+    private String phone;
+
+    @Column(name = "terms_accepted_at")
+    private LocalDateTime termsAcceptedAt;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -33,9 +32,6 @@ public class User {
     @Column(nullable = false)
     private Role role;
 
-    @Column(name = "national_id", length = 20)
-    private String nationalId;
-
     @Column(length = 30)
     private String phone;
 
@@ -48,12 +44,6 @@ public class User {
     @Enumerated(EnumType.STRING)
     @Column(name = "preferred_language")
     private PreferredLanguage preferredLanguage = PreferredLanguage.en;
-
-    @Column(name = "driving_license_category", length = 10)
-    private String drivingLicenseCategory;
-
-    @Column(name = "driving_license_expires_at")
-    private LocalDate drivingLicenseExpiresAt;
 
     @Column(name = "last_login_at")
     private LocalDateTime lastLoginAt;
