@@ -8,4 +8,5 @@ import java.util.Optional;
 public interface OrganizationRepository extends JpaRepository<Organization, String> {
     Optional<Organization> findBySlug(String slug);
     boolean existsBySlug(String slug);
+    boolean existsByTaxId(String taxId);
 }
